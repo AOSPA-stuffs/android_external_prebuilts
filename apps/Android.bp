@@ -10,16 +10,31 @@ android_app_import {
 }
 
 android_app_import {
-    name: "FossifyGallery",
-    apk: "fossifygallery/fossifygallery.apk",
+    name: "GoogleGalleryGo",
+    apk: "GoogleGalleryGo/GoogleGalleryGo.apk",
     overrides: [
         "Gallery",
         "Gallery2",
-        "Glimpse",
+        "GmsConfigOverlayPhotos",
         "Photos",
         "SnapdragonGallery",
     ],
-    preprocessed: true,
-    presigned: true,
+    // Play Store APK: JNI libs are compressed, so it cannot be used as a
+    // preprocessed presigned APK. Let the build uncompress, align and sign it.
+    default_dev_cert: true,
     product_specific: true,
+    optional_uses_libs: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    required: [
+        "privapp-permissions-googlegallerygo.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-googlegallerygo.xml",
+    src: "GoogleGalleryGo/privapp-permissions-googlegallerygo.xml",
+    product_specific: true,
+    sub_dir: "permissions",
 }
