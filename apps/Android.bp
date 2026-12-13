@@ -12,7 +12,13 @@ android_app_import {
 android_app_import {
     name: "FossifyGallery",
     apk: "fossifygallery/fossifygallery.apk",
-    overrides: ["Gallery, Gallery2, Glimpse, SnapdragonGallery"],
+    overrides: [
+        "Gallery",
+        "Gallery2",
+        "Glimpse",
+        "Photos",
+        "SnapdragonGallery",
+    ],
     preprocessed: true,
     presigned: true,
     product_specific: true,
